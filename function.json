@@ -1,0 +1,132 @@
+{
+  "type": "vector.function",
+  "output_length": {
+    "$jmespath": "length(input)"
+  },
+  "input_split": {
+    "$starlark": "[[item] for item in input]"
+  },
+  "input_merge": {
+    "$starlark": "[item for sublist in input for item in sublist]"
+  },
+  "input_schema": {
+    "type": "array",
+    "description": "A collection of memes to rank from best to worst based on humor, relatability, and originality.",
+    "minItems": 2,
+    "items": {
+      "anyOf": [
+        {
+          "type": "image",
+          "description": "An image meme."
+        },
+        {
+          "type": "video",
+          "description": "A video meme."
+        }
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "type": "placeholder.vector.function",
+      "input_schema": {
+        "type": "array",
+        "description": "A collection of memes to rank by humor.",
+        "minItems": 2,
+        "items": {
+          "anyOf": [
+            {
+              "type": "image",
+              "description": "An image meme."
+            },
+            {
+              "type": "video",
+              "description": "A video meme."
+            }
+          ]
+        }
+      },
+      "output_length": {
+        "$jmespath": "length(input)"
+      },
+      "input_split": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "input_merge": {
+        "$starlark": "[item for sublist in input for item in sublist]"
+      },
+      "skip": null,
+      "input": {
+        "$jmespath": "input"
+      },
+      "output": {
+        "$jmespath": "output"
+      }
+    },
+    {
+      "type": "placeholder.scalar.function",
+      "input_schema": {
+        "anyOf": [
+          {
+            "type": "image",
+            "description": "An image meme."
+          },
+          {
+            "type": "video",
+            "description": "A video meme."
+          }
+        ]
+      },
+      "skip": null,
+      "map": 0,
+      "input": {
+        "$jmespath": "map"
+      },
+      "output": {
+        "$starlark": "[x / sum(output) if sum(output) > 0 else 1.0 / len(output) for x in output]"
+      }
+    },
+    {
+      "type": "placeholder.vector.function",
+      "input_schema": {
+        "type": "array",
+        "description": "A collection of memes to rank by originality.",
+        "minItems": 2,
+        "items": {
+          "anyOf": [
+            {
+              "type": "image",
+              "description": "An image meme."
+            },
+            {
+              "type": "video",
+              "description": "A video meme."
+            }
+          ]
+        }
+      },
+      "output_length": {
+        "$jmespath": "length(input)"
+      },
+      "input_split": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "input_merge": {
+        "$starlark": "[item for sublist in input for item in sublist]"
+      },
+      "skip": null,
+      "input": {
+        "$jmespath": "input"
+      },
+      "output": {
+        "$jmespath": "output"
+      }
+    }
+  ],
+  "input_maps": [
+    {
+      "$jmespath": "input"
+    }
+  ],
+  "description": "meme-ranker is a vector function that ranks a collection of image or video memes from best to worst. It evaluates each meme on three dimensions — humor, relatability, and originality — and combines these assessments into a holistic ranking that surfaces the strongest memes from any given set."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "spec": "Rank memes by their humor. Evaluate how effectively each meme delivers its comedic payload. Consider whether the meme uses surprise, exaggeration, irony, or absurdity to subvert expectations. Assess the precision of comedic timing, the cleverness of juxtapositions, and whether the joke is delivered with economy rather than over-explanation. A meme that provokes a stronger, more immediate comedic reaction should be ranked higher than one that is less funny or fails to land its joke.",
+    "token": "56d94afe-6441-4559-8639-25361224bd38"
+  },
+  {
+    "spec": "Score a single meme on its relatability. Evaluate how broadly the meme connects with shared human experiences. Consider whether it taps into universal feelings, common frustrations, everyday joys, or widely recognized awkward moments that make viewers feel personally seen. A meme rooted in a broadly felt experience should score higher than one built around a niche or obscure scenario, because emotional resonance with a wide audience is what drives sharing and virality.",
+    "token": "8f3851e7-d234-4a78-aa71-858ff6a9a455"
+  },
+  {
+    "spec": "Rank memes by their originality. Evaluate how fresh, inventive, and creative each meme feels compared to the others. Consider whether the meme introduces a surprising visual choice, an unconventional format, a clever structural twist, or an unexpected use of a familiar template. A meme that feels like a new discovery should be ranked higher than one that rehashes a joke or format that has already been widely circulated, because originality is what captures attention in a saturated content landscape.",
+    "token": "9182e348-008d-4376-9007-a827bd0d99c3"
+  }
+]
